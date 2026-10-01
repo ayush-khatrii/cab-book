@@ -5,8 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { IoIosSend } from 'react-icons/io';
 import { IoLocationOutline, IoCallOutline, IoMailOutline } from 'react-icons/io5';
-import { Card, CardContent } from '@/components/ui/card';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { CheckCircle2 } from 'lucide-react';
 
 export default function ContactPage() {
@@ -116,7 +115,7 @@ export default function ContactPage() {
             </span>
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
-            We're Here to <span className="text-primary">Help You</span>
+            We&apos;re Here to <span className="text-primary">Help You</span>
           </h1>
           <p className="text-lg text-muted-foreground mx-auto max-w-2xl leading-relaxed">
             Have questions about our cab services? Need to make a special booking? Our dedicated team is ready to assist you with all your transportation needs.
@@ -138,7 +137,7 @@ export default function ContactPage() {
             >
               <div className="mb-8">
                 <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Send us a Message</h2>
-                <p className="text-muted-foreground">We'll get back to you as soon as possible</p>
+                <p className="text-muted-foreground">We&apos;ll get back to you as soon as possible</p>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -211,7 +210,7 @@ export default function ContactPage() {
                     <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0" />
                     <div>
                       <p className="text-sm font-medium text-primary">Message sent successfully!</p>
-                      <p className="text-xs text-muted-foreground">We'll contact you shortly via WhatsApp</p>
+                      <p className="text-xs text-muted-foreground">We&apos;ll contact you shortly via WhatsApp</p>
                     </div>
                   </div>
                 </motion.div>

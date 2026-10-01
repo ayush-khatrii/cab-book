@@ -36,10 +36,10 @@ const About = () => {
               <div className="prose mb-10">
                 <p
                   className="mb-4">
-                  At Shivay Safar, we believe that every journey has the power to transform lives. Founded with a passion for creating meaningful travel experiences, we're not just another travel company—we're your companions in discovery.
+                  At Shivay Safar, we believe that every journey has the power to transform lives. Founded with a passion for creating meaningful travel experiences, we&apos;re not just another travel company—we&apos;re your companions in discovery.
                 </p>
                 <p className="mb-4">
-                  Our team of seasoned explorers curates journeys that balance adventure with comfort, authenticity with convenience. Whether you're seeking the thrill of unexplored trails or the serenity of perfect retreats, we craft each itinerary with meticulous attention to detail.
+                  Our team of seasoned explorers curates journeys that balance adventure with comfort, authenticity with convenience. Whether you&apos;re seeking the thrill of unexplored trails or the serenity of perfect retreats, we craft each itinerary with meticulous attention to detail.
                 </p>
                 <h3
                   className="text-xl font-semibold text-foreground mt-8 mb-4">Our Approach</h3>

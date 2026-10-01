@@ -3,10 +3,9 @@ import React, { useState } from "react";
 import { Button } from "./ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "./ui/label";
-import { ArrowRight, MapPin, Calendar, Clock, Car, Shield } from "lucide-react";
+import { ArrowRight, MapPin, Clock, Car, Shield } from "lucide-react";
 import { Input } from "./ui/input";
 import TimeInput from "./ui/time-input";
-import DatePickerInput, { Value } from "./ui/DatePicker";
 import OutOfStation from "./BookingTabs/OutOfStation";
 import { useOutOfStationStore } from "@/store/outofstation";
 import { format } from "date-fns";
@@ -15,7 +14,6 @@ import LocalCity from "./BookingTabs/LocalCity";
 import { cn } from "@/lib/utils";
 import { motion } from "motion/react";
 import { FaCarSide } from "react-icons/fa";
-``;
 import { useRouter } from "next/navigation";
 
 import {
@@ -27,12 +25,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { FaLocationArrow, FaRoute } from "react-icons/fa6";
+import { FaRoute } from "react-icons/fa6";
 import { createQueryParams } from "@/utils/helpers";
 import Image from "next/image";
 
 const BookCab = () => {
-  const [date, setDate] = useState<Value>(new Date());
   const {
     setSelectedTab,
     selectedTab,
@@ -460,7 +457,7 @@ const BookCab = () => {
                   width={500}
                   height={400}
                   className="w-full h-auto object-contain drop-shadow-2xl"
-                  src="/innova-img.png"
+                  src="/innova-black.png"
                   alt="Luxury cab service vehicle"
                 />
                 <div className="absolute bottom-0 left-0 h-16 bg-gradient-to-t from-slate-200/30 to-transparent blur-sm transform scale-y-50 translate-y-1/2 opacity-60"></div>

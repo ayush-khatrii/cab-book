@@ -1,10 +1,9 @@
-"use client";
-
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { cacheLife } from "next/cache";
 import { Separator } from "@/components/ui/separator";
 
-export default function TermsConditions() {
+export default async function TermsConditions() {
+  "use cache";
+  cacheLife("days");
   const sections = [
     {
       id: 1,

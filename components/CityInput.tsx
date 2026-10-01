@@ -11,7 +11,9 @@ import {
 
 const CityInput = () => {
   const [state, setstate] = useState("");
-  const [cities, setCities] = useState<any>([]);
+  const [cities, setCities] = useState<{ id: number; name: string }[]>([]);
+  useEffect(() => {
+    let active = true;
   const getData = async () => {
     try {
       const url = `https://country-state-city-search-rest-api.p.rapidapi.com/cities-by-countrycode-and-statecode?countrycode=in&statecode=${state}`;
@@ -25,16 +27,16 @@ const CityInput = () => {
 
       const response = await fetch(url, options);
       const result = await response.json();
-      setCities(result);
+      if (active) setCities(Array.isArray(result) ? result : []);
       console.log(result);
 
     } catch (error) {
       console.error(error);
     }
   }
-  useEffect(() => {
-    getData();
-  }, [state])
+    void getData();
+    return () => { active = false; };
+  }, [state]);
 
 
   return (
@@ -52,7 +54,7 @@ const CityInput = () => {
         </SelectTrigger>
         <SelectContent>
           {
-            cities.slice(0, 100).map((city: any) => (
+            cities.slice(0, 100).map((city) => (
               <SelectItem key={city.id} value={city.name}>{city.name}</SelectItem>
             ))
           }

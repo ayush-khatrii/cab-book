@@ -1,8 +1,7 @@
 "use client";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
-import { motion } from "framer-motion";
-import { Car } from "lucide-react";
+import { motion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -28,7 +27,7 @@ const AboutAnimated = () => {
             width={500}
             height={400}
             className="w-full h-full object-cover rounded-2xl border border-border shadow-sm"
-            src="/swift-dzire.png"
+            src="/swift-black.png"
             alt="Cab Image"
           />
         </motion.div>

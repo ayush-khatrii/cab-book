@@ -5,7 +5,7 @@ import { MapPin } from "lucide-react"
 import TimeInput from "../ui/time-input"
 import Multiselect from "../ui/multiselect"
 import { useOutOfStationStore } from "@/store/outofstation"
-import { useCallback, useEffect } from "react"
+import { useCallback } from "react"
 
 const OutOfStation = () => {
   const {
@@ -21,7 +21,7 @@ const OutOfStation = () => {
   const setRoundTripData = useOutOfStationStore(state => state.setRoundTripData);
   const setMultiCityData = useOutOfStationStore(state => state.setMultiCityData);
 
-  const handleChange = useCallback((formUpdater: (data: any) => void, field: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = useCallback((formUpdater: (data: { pickUp?: string; dropOff?: string }) => void, field: "pickUp" | "dropOff") => (e: React.ChangeEvent<HTMLInputElement>) => {
     formUpdater({ [field]: e.target.value });
   }, []);
 

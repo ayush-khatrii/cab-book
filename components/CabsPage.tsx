@@ -1,84 +1,55 @@
 "use client";
-import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
-  CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Navigation, Route, Calendar, ArrowUp, Clock, User, PhoneCall, Mail, Check, Shield, InfoIcon, Sparkles, TrendingUp, Star, Award, Zap } from "lucide-react";
+import { ArrowRight, Navigation, Route, Calendar, ArrowUp, Clock, User, PhoneCall, Mail, InfoIcon, Sparkles, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { cabs, } from "@/constants";
 import { IoLocationOutline, IoPersonOutline } from "react-icons/io5";
 import { FaChild } from "react-icons/fa6";
 import { GrGroup } from "react-icons/gr";
 import Link from "next/link";
+import Image from "next/image";
 import { getFlatPrice } from "@/utils/getFlatPrice";
 import { Cab } from "@/types";
 import { GoPerson } from "react-icons/go";
 
 export default function CabsPage() {
   const searchParams = useSearchParams();
-  const [tripDetails, setTripDetails] = useState({
-    fromCity: "NOT SELECTED",
-    toCity: "NOT SELECTED",
-    travelType: "NOT SELECTED",
-    travelDate: "NOT SELECTED",
-    tarvelPackage: "NOT SELECTED",
-    travelTime: "00:00",
-    adultPassengers: "0",
-    childPassengers: "0",
-    mobile: "NOT SELECTED",
-    email: "NOT SELECTED",
-    name: "NOT SELECTED",
-  });
+  const travelDate = searchParams.get("travelDate");
+  const tripDetails = {
+    fromCity: searchParams.get("fromCity") || "NOT SELECTED",
+    toCity: searchParams.get("toCity") || "NOT SELECTED",
+    travelType: searchParams.get("travelType") || "NOT SELECTED",
+    travelDate: travelDate
+      ? new Date(travelDate).toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+          timeZone: "UTC",
+        })
+      : "NOT SELECTED",
+    tarvelPackage: searchParams.get("tarvelPackage") || "NOT SELECTED",
+    travelTime: searchParams.get("travelTime") || "00:00",
+    adultPassengers: searchParams.get("adultPassengers") || "0",
+    childPassengers: searchParams.get("childPassengers") || "0",
+    mobile: searchParams.get("mobile") || "NOT SELECTED",
+    email: searchParams.get("email") || "NOT SELECTED",
+    name: searchParams.get("name") || "NOT SELECTED",
+  };
 
   const filteredCabs = tripDetails.travelType === "Self Drive"
-    ? cabs.filter((cab) =>
-      cab.name === "XL6" || cab.name === "Swift"
-    )
+    ? cabs.filter((cab) => cab.selfDrive)
     : cabs;
 
-  useEffect(() => {
-    if (searchParams) {
-      const fromCity = searchParams.get('fromCity');
-      const toCity = searchParams.get('toCity');
-      const travelType = searchParams.get('travelType');
-      const travelDate = searchParams.get('travelDate');
-      const travelTime = searchParams.get('travelTime');
-      const adultPassengers = searchParams.get('adultPassengers');
-      const childPassengers = searchParams.get('childPassengers');
-      const mobile = searchParams.get('mobile');
-      const email = searchParams.get('email');
-      const name = searchParams.get('name');
-      const tarvelPackage = searchParams.get('tarvelPackage');
-      setTripDetails({
-        fromCity: fromCity || tripDetails.fromCity,
-        toCity: toCity || tripDetails.toCity,
-        travelType: travelType || tripDetails.travelType,
-        travelDate: travelDate ? new Date(travelDate).toLocaleDateString('en-US', {
-          month: 'long',
-          day: 'numeric',
-          year: 'numeric'
-        }) : tripDetails.travelDate,
-        travelTime: travelTime || tripDetails.travelTime,
-        adultPassengers: adultPassengers || tripDetails.adultPassengers,
-        childPassengers: childPassengers || tripDetails.childPassengers,
-        mobile: mobile || tripDetails.mobile,
-        email: email || tripDetails.email,
-        name: name || tripDetails.name,
-        tarvelPackage: tarvelPackage || tripDetails.tarvelPackage,
-      });
-    }
-  }, [searchParams]);
-
   // Function to handle booking and redirect to WhatsApp
-  const handleBookNow = (cab: any) => {
+  const handleBookNow = (cab: Cab) => {
     const price = handlePrice(cab);
 
     const message =
@@ -111,112 +82,11 @@ export default function CabsPage() {
       tripDetails.travelType,
       cab.name
     );
-    console.log(price);
     return price;
   };
 
-  console.log(tripDetails)
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-background/90">
-      <div className="relative w-full overflow-hidden">
-        <div className="w-full relative md:h-[500px] py-10">
-          <div className="absolute inset-0">
-            <img
-              src="/road.jpg"
-              alt="Road background"
-              className="object-cover object-bottom w-full h-full"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/70 to-background/90"></div>
-            <div className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,transparent_30%,black)]"></div>
-          </div>
-          <div className="absolute top-0 left-0 w-72 h-72 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-          <div className="container md:py-20 relative z-10 mx-auto flex flex-col items-center text-center justify-center h-full px-4">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5 }}
-              className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card/50 backdrop-blur-md border border-border shadow-lg"
-            >
-              <Star className="w-4 h-4 fill-primary text-primary" />
-              <span className="text-sm font-medium text-foreground">Premium Service</span>
-              <Award className="w-4 h-4 text-primary" />
-            </motion.div>
-            <motion.h1
-              initial={{ opacity: 0, y: -20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="relative text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-foreground mb-6 tracking-tight"
-            >
-              <span className="inline-block">Premium Cab</span>
-              <br />
-              <span className="inline-block bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
-                Selection
-              </span>
-              <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-primary/80 to-primary rounded-full"></div>
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: -10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-base sm:text-lg md:text-xl mt-8 max-w-xl leading-relaxed font-medium"
-            >
-              Choose from our luxury fleet for a comfortable and reliable journey experience
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="flex flex-wrap items-center justify-center mt-10 gap-4"
-            >
-              <div className="group relative overflow-hidden px-6 py-3 rounded-xl bg-card/50 backdrop-blur-md border border-border hover:bg-card/80 hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/20">
-                {/* Shimmer Effect */}
-                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
-
-                <div className="relative flex items-center gap-3">
-                  <div className="p-1.5 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-all">
-                    <Clock className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-foreground font-medium text-sm sm:text-base whitespace-nowrap">
-                    24/7 Support
-                  </span>
-                  <Check className="w-4 h-4 text-primary ml-1" />
-                </div>
-              </div>
-
-              <div className="group relative overflow-hidden px-6 py-3 rounded-xl bg-card/50 backdrop-blur-md border border-border hover:bg-card/80 hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/20">
-                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
-
-                <div className="relative flex items-center gap-3">
-                  <div className="p-1.5 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-all">
-                    <Zap className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-foreground font-medium text-sm sm:text-base whitespace-nowrap">
-                    On-Time Pickup
-                  </span>
-                  <Check className="w-4 h-4 text-primary ml-1" />
-                </div>
-              </div>
-
-              <div className="group relative overflow-hidden px-6 py-3 rounded-xl bg-card/50 backdrop-blur-md border border-border hover:bg-card/80 hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/20">
-                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
-
-                <div className="relative flex items-center gap-3">
-                  <div className="p-1.5 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-all">
-                    <Shield className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-foreground font-medium text-sm sm:text-base whitespace-nowrap">
-                    Clean & AC Cabs
-                  </span>
-                  <Check className="w-4 h-4 text-primary ml-1" />
-                </div>
-              </div>
-            </motion.div>
-          </div>
-          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent"></div>
-        </div>
-      </div>
-
       <div className="container mx-auto py-4 px-4">
         <div className="flex items-center text-sm text-muted-foreground">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
@@ -389,6 +259,7 @@ export default function CabsPage() {
                 return (
                   <motion.div
                     key={cab.id}
+                    data-cab-id={cab.id}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: idx * 0.1 }}
@@ -421,14 +292,9 @@ export default function CabsPage() {
 
                       <div className="grid grid-cols-1 md:grid-cols-12 items-center">
                         <div className="md:col-span-5 relative overflow-hidden h-60 md:h-full">
-                          <div className="absolute inset-0 bg-gradient-to-tr from-white/80 via-white/50 to-transparent z-10"></div>
-                          <div className="absolute inset-0 bg-gradient-to-tr from-white/80 via-white/50 to-transparent z-10"></div>
-                          <img
-                            src={cab.background}
-                            alt="background"
-                            className="absolute inset-0 w-full h-full object-cover opacity-80"
-                          />
-                          <img
+                          <Image
+                            width={960}
+                            height={640}
                             src={cab.image}
                             alt={cab.name}
                             className="relative z-10 w-full h-60 md:h-full object-contain p-4 transform group-hover:scale-105 transition-transform duration-500"
@@ -437,12 +303,17 @@ export default function CabsPage() {
 
                         <div className="md:col-span-7 p-6 relative z-10">
                           <div className="flex flex-col h-full">
-                            <div className="flex justify-between items-start mb-4">
-                              <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap gap-2 justify-between items-start mb-4">
+                              <div className="flex flex-wrap items-center gap-2">
                                 <h3 className="text-lg sm:text-xl md:text-2xl font-bold">{cab.name}</h3>
-                                {isSelfDrive && (
+                                {cab.hotSelling && (
                                   <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30 font-bold text-xs px-2 py-0.5">
-                                    HOT 🔥
+                                    Hot Selling 🔥
+                                  </Badge>
+                                )}
+                                {cab.isNew && (
+                                  <Badge variant="outline" className="text-xs">
+                                    New Car
                                   </Badge>
                                 )}
                               </div>

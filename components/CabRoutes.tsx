@@ -1,6 +1,5 @@
 "use client";
 import * as React from "react";
-import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -35,7 +34,6 @@ interface CabRoutesProps {
   image: string,
 }
 const CabRoutes = () => {
-  const [selectedRoute, setSelectedRoute] = useState<CabRoutesProps>();
   const { setMainTab, setSelectedTab, setOnewayData } = useOutOfStationStore();
 
   const router = useRouter();
@@ -59,7 +57,7 @@ const CabRoutes = () => {
         <p className="text-primary text-base md:text-xl font-semibold">
           One-Way Rides, Top Routes
         </p>
-        <h1 className="text-2xl md:text-4xl font-bold">Ride Gujarat's best cab routes </h1>
+        <h1 className="text-2xl md:text-4xl font-bold">Ride Gujarat&apos;s best cab routes </h1>
       </div>
 
       <Carousel className="w-full">

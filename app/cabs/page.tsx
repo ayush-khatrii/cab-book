@@ -1,4 +1,7 @@
 import CabsPage from "@/components/CabsPage";
+import CabsHero from "@/components/CabsHero";
+import CabsLoading from "@/components/CabsLoading";
+import { Suspense } from "react";
 
 export const metadata = {
   title: "Available Cabs | Shivay Safar",
@@ -8,8 +11,11 @@ export const metadata = {
 
 export default function page() {
   return (
-    <section>
-      <CabsPage />
+    <section className="min-h-screen bg-gradient-to-b from-background to-background/90">
+      <CabsHero />
+      <Suspense fallback={<CabsLoading />}>
+        <CabsPage />
+      </Suspense>
     </section>
   )
 }

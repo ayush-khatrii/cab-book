@@ -32,7 +32,7 @@ const Cta = () => {
           <Image
             width={500}
             height={300}
-            src="/dzire.png"
+            src="/desire-black.png"
             alt="Cab Image"
             className="w-full h-auto object-contain"
           />

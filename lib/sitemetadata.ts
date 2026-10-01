@@ -2,6 +2,7 @@ import { Metadata } from "next";
 
 
 export const siteMetadata: Metadata = {
+  metadataBase: new URL("https://shivaysafar.com"),
   title: "Shivay Safar | Best Cab Service in Gandhidham",
   description: "Experience the best 24/7 cab services in Gandhidham. Book now for a safe and reliable ride!",
   authors: [{ name: "Shivay Safar Team" }],

@@ -1,14 +1,14 @@
-"use client";
-
 import React from "react";
+import { cacheLife } from "next/cache";
 import { FaInstagram, FaWhatsapp, FaChevronRight } from "react-icons/fa";
 import { IoMdCall } from "react-icons/io";
-import { MdMail } from "react-icons/md";
 import { FaLocationDot } from "react-icons/fa6";
 import Link from "next/link";
 import { Badge } from "./ui/badge";
 
-const Footer = () => {
+const Footer = async () => {
+  "use cache";
+  cacheLife("days");
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [

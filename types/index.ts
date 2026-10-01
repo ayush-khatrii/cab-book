@@ -69,4 +69,6 @@ export interface Cab {
   selfDrivePrice?: number;
   passengers: string;
   selfDrive?: boolean;
+  hotSelling?: boolean;
+  isNew?: boolean;
 }

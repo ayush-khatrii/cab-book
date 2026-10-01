@@ -1,4 +1,3 @@
-import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { ArrowRight, MapPin, Star, Shield, Clock } from "lucide-react";
@@ -164,7 +163,7 @@ export default function Hero() {
               className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-[80%] h-10 rounded-full bg-primary/25 blur-2xl"
             />
             <Image
-              src="/xl6.png"
+              src="/xl6-black.png"
               alt="Shivay Safar — Maruti XL6 premium cab"
               width={960}
               height={640}

@@ -1,4 +1,4 @@
-import { priceMatrix } from "@/constants";
+import { cabs, priceMatrix } from "@/constants";
 
 export const getFlatPrice = (
   fromCity: string,
@@ -8,6 +8,8 @@ export const getFlatPrice = (
   cabName?: string
 ): string => {
   if (travelType === "Self Drive") {
+    const selfDriveCab = cabs.find((cab) => cab.name === cabName && cab.selfDrive);
+    if (selfDriveCab?.selfDrivePrice) return `₹${selfDriveCab.selfDrivePrice}`;
     if (cabType.toUpperCase() === "SUV") return "";
     if (cabType.toUpperCase() === "SEDAN") return "₹3000";
     if (cabType.toUpperCase() === "HATCHBACK") return "";

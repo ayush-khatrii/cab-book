@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "./ui/button";
 import { navLinks } from "@/constants";
 
@@ -14,7 +14,7 @@ export default function Navbar() {
         <div className="flex justify-between h-16 relative">
           <Link href="/" className="flex items-center">
             <div className="w-32 h-32 absolute -top-[33px]">
-              <img src="/shivay-safar.png" alt="logo-image" />
+              <Image src="/shivay-safar.png" alt="logo-image" fill sizes="128px" className="object-contain" />
             </div>
           </Link>
 
@@ -30,9 +30,9 @@ export default function Navbar() {
             <Button
               asChild
             >
-              <a href="/#booking">
+              <Link href="/#booking">
                 Book Now
-              </a>
+              </Link>
             </Button>
           </div>
 
@@ -48,7 +48,7 @@ export default function Navbar() {
                 <SheetHeader className="relative">
                   <SheetTitle></SheetTitle>
                   <Link href="/" className="size-24 absolute -top-4 left-2">
-                    <img src="/shivay-safar.png" alt="logo-image" className="w-full h-full" />
+                    <Image src="/shivay-safar.png" alt="logo-image" fill sizes="96px" className="object-contain" />
                   </Link>
                   <SheetDescription>
                   </SheetDescription>
@@ -56,9 +56,11 @@ export default function Navbar() {
                 <div className="flex flex-col mt-3 gap-5 p-4 border-t">
                   {
                     navLinks.map((link, idx) => (
-                      <Link href={link.path} key={idx} className="text-foreground/90 font-medium hover:text-foreground/65 text-sm transition-all duration-150 ease-in-out">
-                        {link.name}
-                      </Link>
+                      <SheetClose asChild key={idx}>
+                        <Link href={link.path} className="text-foreground/90 font-medium hover:text-foreground/65 text-sm transition-all duration-150 ease-in-out">
+                          {link.name}
+                        </Link>
+                      </SheetClose>
                     ))
                   }
                 </div>
@@ -67,9 +69,9 @@ export default function Navbar() {
                     <Button
                       asChild
                     >
-                      <a href="/#booking">
+                      <Link href="/#booking">
                         Book Now
-                      </a>
+                      </Link>
                     </Button>
                   </SheetClose>
                 </SheetFooter>

@@ -1,5 +1,4 @@
 import { Sora } from "next/font/google";
-// @ts-ignore
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { Toaster } from "@/components/ui/sonner";
@@ -25,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={sora.variable}>
+    <html lang="en" className={sora.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={`${sora.className} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           <main>

@@ -78,7 +78,7 @@ export default function RoutePage() {
             <h2 className="text-3xl font-bold mb-6 text-primary">Your Premium Travel Experience</h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                Shivay Safar provides the most reliable <strong>Bhuj to Ahmedabad taxi service</strong>. Whether you're traveling for a medical appointment, a business meeting, or an airport transfer, we ensure you reach your destination on time and in total comfort.
+                Shivay Safar provides the most reliable <strong>Bhuj to Ahmedabad taxi service</strong>. Whether you&apos;re traveling for a medical appointment, a business meeting, or an airport transfer, we ensure you reach your destination on time and in total comfort.
               </p>
               <ul className="space-y-2 list-inside list-disc">
                 <li>Professional door-to-door pickup and drop</li>

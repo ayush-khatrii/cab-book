@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shivay Safar
 
-## Getting Started
+Cab booking site built with Next.js 16.3.8 (App Router), React 19.3, TypeScript,
+Tailwind CSS, and Zustand. Requires Node.js 20.9 or newer.
 
-First, run the development server:
+## Development
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Next.js uses Turbopack for development and production
+builds. Development artifacts live in `.next/dev`, separate from production output.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm start
+```
 
-## Learn More
+Use a supported Node.js runtime when deploying. `npm ci` installs the exact versions
+recorded in the lockfile. Images in `public` are served directly, including the
+transparent black-car PNGs.
 
-To learn more about Next.js, take a look at the following resources:
+## Navigation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`next.config.ts` enables Cache Components and Partial Prefetching, following the
+[instant-navigation guide](https://nextjs.org/docs/app/guides/instant-navigation).
+Internal links use `next/link` so the destination shell can be prefetched and the
+browser can retain the shared layout during navigation.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The cab-selection header is independent of the search URL. A page-local Suspense
+boundary shows an accessible loading state while trip-specific results become
+available. Results read the current URL directly, including when navigating back
+or between searches. Booking dates remain fresh; the footer year and public terms
+date use a daily cache profile. Customer booking details are not cached on the server.
 
-## Deploy on Vercel
+Instant navigation means cached/static content or its loading fallback can render
+immediately with warm caches. It does not eliminate first-load network latency.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16 removed `next lint` and the `eslint` option from Next's configuration;
+the project runs ESLint directly with the matching flat configuration. See the
+[Next.js 16 upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-16).

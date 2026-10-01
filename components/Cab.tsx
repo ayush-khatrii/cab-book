@@ -7,9 +7,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Sparkles, TrendingUp } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "./ui/button";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { cabs } from "@/constants";
 import Link from "next/link";
 import Image from "next/image";
@@ -42,20 +42,12 @@ const CabList = () => {
                 </>
               )}
               <div className="relative w-full h-80 overflow-hidden border-b border-foreground/10">
-                <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-transparent dark:from-black/100 dark:via-black/80 dark:to-transparent"></div>
-                <Image
-                  fill
-                  src={cab.background}
-                  alt="background"
-                  className="absolute inset-0 z-0 w-full h-full object-cover opacity-75"
-                />
                 <Image
                   fill
                   src={cab.image}
                   alt={cab.name}
-                  className="relative z-10 w-full h-64 top-10 object-cover"
+                  className="z-10 object-contain p-4 pb-14"
                 />
-                <div className="absolute inset-0 top-28 bg-accent -skew-[-40deg] w-[50rem] h-[50rem]" />
                 {cab.selfDrive && (
                   <Badge
                     variant={"default"}
@@ -75,12 +67,17 @@ const CabList = () => {
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: 0.1 }}
-                    className="flex items-center gap-2"
+                    className="flex flex-wrap items-center gap-2"
                   >
                     {cab.name}
-                    {cab.selfDrive && (
+                    {cab.hotSelling && (
                       <Badge className="text-xs ">
-                        HOT 🔥
+                        Hot Selling 🔥
+                      </Badge>
+                    )}
+                    {cab.isNew && (
+                      <Badge variant="outline" className="text-xs">
+                        New Car
                       </Badge>
                     )}
                   </motion.h1>
@@ -176,9 +173,9 @@ const CabList = () => {
 
       <div>
         <Button asChild variant="link" className="group text-center flex justify-center items-center mt-5">
-          <a href="/cabs">
+          <Link href="/cabs">
             See All <ArrowRight className="w-4 h-4  group-hover:translate-x-1 transition-all duration-300 ease-in-out" />
-          </a>
+          </Link>
         </Button>
       </div>
     </section>
