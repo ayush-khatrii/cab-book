@@ -23,5 +23,10 @@
     "asset": "public/celerio-black.png",
     "tool": "built-in image_gen",
     "prompt": "Use case: background-extraction. Edit target: the supplied celerio black car photograph. Asset type: transparent PNG car cutout for a cab website. Remove only the surrounding background, floor and cast shadow, leaving actual alpha transparency everywhere outside the vehicle, including gaps under the car. Preserve the exact original car, model, silhouette, viewing angle, wheels, antenna, windows, grille, headlights, badges, plate text, black paint, proportions and photographic details. Do not redesign or replace the vehicle. Keep the whole car within frame with modest transparent padding. No background, floor, checkerboard pixels, new text, or extra objects. Output one car only on a truly transparent background."
+  },
+  {
+    "asset": "public/ertiga-black.png",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: background-extraction. Edit target: the supplied black Maruti Suzuki Ertiga photograph. Create a clean website car cutout on a genuinely transparent alpha background. Remove the entire white background, floor, cast shadow, border and stray circle at the bottom left. Lightly enhance the low-resolution photograph: upscale, reduce pixelation and compression artifacts, and refine edge clarity while keeping a natural photographic appearance. Preserve the same Ertiga model, black paint, exact viewing angle, proportions, silhouette, windows, antenna, mirrors, headlights, grille, wheels, Suzuki badges and plate text 'ERTIGA'. Do not redesign or change the car or add new elements. Show the entire car with modest transparent padding, including transparent gaps underneath. No floor, background color, checkerboard pixels or shadow. Output one enhanced black Ertiga only as a transparent PNG, around 1536 pixels wide."
   }
 ]

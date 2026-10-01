@@ -35,7 +35,7 @@ export const cabs: Cab[] = [
   {
     id: 2,
     name: "Ertiga",
-    image: "/ertiga.png",
+    image: "/ertiga-black.png",
     background: "/city-road.png",
     seats: "6+1",
     passengers: "6 person",
